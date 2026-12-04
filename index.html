@@ -1,0 +1,2254 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1746FF">
+  <title>8 Meses Wrapped · Edición Especial (Nov – 03 Dic)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cobalt: #1746FF;
+      --cobalt-deep: #0B2180;
+      --orange: #FF5412;
+      --orange-bright: #FF7A1A;
+      --emerald: #00B871;
+      --emerald-deep: #044732;
+      --lime: #C8FF2E;
+      --ink: #0D0F14;
+      --ink-soft: #3B4152;
+      --white: #FFFFFF;
+      --offwhite: #F4F6FB;
+      --card-shadow: 0 24px 60px rgba(13, 15, 20, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--cobalt);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* TEMAS DINÁMICOS POR SLIDE (ESTILO WRAPPED) */
+    body[data-theme="cobalt"] { background: linear-gradient(145deg, #1746FF 0%, #0B2180 100%); }
+    body[data-theme="orange"] { background: linear-gradient(145deg, #FF5412 0%, #C93100 100%); }
+    body[data-theme="emerald"] { background: linear-gradient(145deg, #00B871 0%, #034A33 100%); }
+    body[data-theme="editorial"] { background: linear-gradient(145deg, #0D0F14 0%, #1E2433 100%); }
+
+    /* GEOMETRÍA CINÉTICA DE FONDO */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .shape-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.45;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      right: -60px;
+      background: var(--lime);
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      bottom: -70px;
+      left: -70px;
+      background: #FF7A1A;
+      animation-delay: -4s;
+    }
+
+    .grid-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image:
+        linear-gradient(to right, #FFFFFF 1px, transparent 1px),
+        linear-gradient(to bottom, #FFFFFF 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-28px, 34px) scale(1.12); }
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    /* BARRA SUPERIOR ESTILO STORIES / WRAPPED */
+    .top-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: calc(0.55rem + env(safe-area-inset-top)) 0.85rem 0.65rem;
+      background: linear-gradient(180deg, rgba(13, 15, 20, 0.55) 0%, rgba(13, 15, 20, 0) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .story-segments {
+      display: grid;
+      grid-template-columns: repeat(23, 1fr);
+      gap: 3px;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .seg-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      border: none;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .seg-bar:hover {
+      transform: scaleY(1.6);
+    }
+
+    .seg-bar.passed,
+    .seg-bar.active {
+      background: var(--lime);
+    }
+
+    .hud-controls {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.82rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      background: rgba(13, 15, 20, 0.48);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hud-pill:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--lime);
+    }
+
+    .hud-brand {
+      font-family: "Syne", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .hud-brand span {
+      color: var(--lime);
+    }
+
+    .hud-counter {
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    /* CARRUSEL HORIZONTAL */
+    .wrapped-track {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .wrapped-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wrapped-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: calc(4.2rem + env(safe-area-inset-top)) 0.9rem calc(4.5rem + env(safe-area-inset-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* TARJETA EDITORIAL WRAPPED */
+    .magazine-card {
+      width: 100%;
+      max-width: 720px;
+      min-height: 100%;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+      padding: 1.4rem 1.25rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ================= SLIDE 0: PORTADA WRAPPED ================= */
+    .cover-wrapped {
+      background: var(--ink);
+      color: var(--white);
+      justify-content: space-between;
+      padding: 1.65rem 1.35rem 1.9rem;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mag-masthead-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      animation: blinkDot 1.2s infinite alternate;
+    }
+
+    @keyframes blinkDot {
+      0% { opacity: 0.3; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .cover-hero-graphic {
+      position: relative;
+      margin: 1.2rem 0;
+      padding: 1.5rem 1.15rem;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 85% 20%, var(--lime) 0%, transparent 42%),
+        radial-gradient(circle at 15% 85%, var(--orange) 0%, transparent 50%),
+        linear-gradient(135deg, #1746FF 0%, #091B6E 100%);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .giant-08 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(5rem, 20vw, 8.5rem);
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      color: var(--lime);
+      margin-bottom: 0.5rem;
+      text-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .cover-kicker-tag {
+      display: inline-block;
+      padding: 0.32rem 0.72rem;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .cover-headline {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2rem, 7.5vw, 3.35rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 0.85rem;
+    }
+
+    .cover-headline em {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.15em;
+      color: var(--lime);
+    }
+
+    .cover-subcopy {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 32rem;
+    }
+
+    /* MINI BARRAS DE ECUALIZADOR DECORATIVAS */
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 26px;
+      margin-top: 1.15rem;
+    }
+
+    .eq-bars span {
+      width: 5px;
+      border-radius: 999px;
+      background: var(--lime);
+      animation: eqDance 0.9s ease-in-out infinite alternate;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.15s; height: 70%; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.3s; height: 100%; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.45s; height: 45%; }
+    .eq-bars span:nth-child(5) { animation-delay: 0.2s; height: 85%; }
+    .eq-bars span:nth-child(6) { animation-delay: 0.5s; height: 60%; }
+
+    @keyframes eqDance {
+      0% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1); }
+    }
+
+    .cover-stickers-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .sticker-badge {
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+    }
+
+    .start-wrapped-btn {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      border: none;
+      background: var(--lime);
+      color: var(--ink);
+      font-family: "Syne", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 30px rgba(200, 255, 46, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .start-wrapped-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ================= INFOGRAFÍAS WRAPPED ================= */
+    .info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .pill-cobalt { background: rgba(23, 70, 255, 0.12); color: var(--cobalt); }
+    .pill-orange { background: rgba(255, 84, 18, 0.14); color: var(--orange); }
+    .pill-emerald { background: rgba(0, 184, 113, 0.14); color: var(--emerald-deep); }
+    .pill-dark { background: var(--ink); color: var(--lime); }
+
+    .info-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.75rem, 6.2vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 0.55rem;
+    }
+
+    .info-lead {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin-bottom: 1.25rem;
+    }
+
+    /* GRID DE MÉTRICAS ANIMADAS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-tile {
+      padding: 1rem 0.9rem;
+      border-radius: 18px;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile-cobalt { background: linear-gradient(135deg, #1746FF, #0E2AA8); }
+    .tile-orange { background: linear-gradient(135deg, #FF5412, #D63800); }
+    .tile-emerald { background: linear-gradient(135deg, #00B871, #046B43); }
+    .tile-ink { background: linear-gradient(135deg, #141824, #252C40); }
+
+    .stat-big {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--lime);
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .stat-sub {
+      font-size: 0.7rem;
+      opacity: 0.82;
+      margin-top: 0.2rem;
+    }
+
+    /* GRÁFICA DE BARRAS ANIMADAS */
+    .chart-panel {
+      padding: 1.1rem;
+      border-radius: 18px;
+      background: var(--offwhite);
+      border: 1.5px solid rgba(13, 15, 20, 0.08);
+      margin-bottom: 1.25rem;
+    }
+
+    .chart-panel-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bar-row {
+      margin-bottom: 0.7rem;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.28rem;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(13, 15, 20, 0.1);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* TOP 5 GASTRONÓMICO (ESTILO SPOTIFY WRAPPED) */
+    .top5-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .top5-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: 16px;
+      background: var(--offwhite);
+      border: 1.5px solid rgba(13, 15, 20, 0.07);
+      transition: transform 0.2s ease;
+    }
+
+    .top5-item:first-child {
+      background: linear-gradient(135deg, #FF5412 0%, #FF7A1A 100%);
+      color: var(--white);
+      border: none;
+      box-shadow: 0 12px 26px rgba(255, 84, 18, 0.28);
+    }
+
+    .top5-rank {
+      font-family: "Syne", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      min-width: 2.1rem;
+      text-align: center;
+      color: var(--cobalt);
+    }
+
+    .top5-item:first-child .top5-rank {
+      color: var(--lime);
+    }
+
+    .top5-icon {
+      font-size: 1.65rem;
+      flex-shrink: 0;
+    }
+
+    .top5-info {
+      flex: 1;
+    }
+
+    .top5-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .top5-desc {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-top: 0.15rem;
+    }
+
+    /* MAPA SVG INTERACTIVO */
+    .route-map-box {
+      border-radius: 18px;
+      background: #0D1326;
+      color: var(--white);
+      padding: 1rem;
+      margin-bottom: 1.1rem;
+      border: 2px solid var(--cobalt);
+    }
+
+    .route-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .pin-btn {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .pin-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .route-detail-card {
+      margin-top: 0.75rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid var(--lime);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .route-detail-card strong {
+      color: var(--lime);
+      display: block;
+      margin-bottom: 0.15rem;
+      font-size: 0.86rem;
+    }
+
+    /* ================= TARJETAS DE CRÓNICA DIARIA ================= */
+    .story-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .story-num-tag {
+      font-family: "Syne", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .story-headline-wrap {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .story-main-title {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.55rem, 5.5vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .sticker-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.65rem;
+      flex-shrink: 0;
+      transform: rotate(6deg);
+      box-shadow: 0 8px 18px rgba(13, 15, 20, 0.14);
+    }
+
+    .emblem-cobalt { background: var(--cobalt); color: var(--white); }
+    .emblem-orange { background: var(--orange); color: var(--white); }
+    .emblem-emerald { background: var(--emerald); color: var(--white); }
+
+    /* MARCO DE FOTO COMPLETA */
+    .photo-showcase {
+      margin-bottom: 1.05rem;
+    }
+
+    .photo-canvas {
+      position: relative;
+      width: 100%;
+      height: clamp(230px, 42vh, 380px);
+      background: #10131C;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(13, 15, 20, 0.08);
+    }
+
+    .photo-canvas::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      background-image: var(--ambient-photo, none);
+      background-size: cover;
+      background-position: center;
+      filter: blur(22px) brightness(0.45);
+      z-index: 0;
+    }
+
+    .photo-canvas img {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: zoom-in;
+      border-radius: 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
+    }
+
+    .photo-canvas img:hover {
+      transform: scale(1.015);
+    }
+
+    .photo-toolbar {
+      position: absolute;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      z-index: 3;
+      display: flex;
+      gap: 0.38rem;
+    }
+
+    .photo-tool-btn {
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(13, 15, 20, 0.78);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .photo-tool-btn:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--lime);
+    }
+
+    .photo-empty-state {
+      position: relative;
+      z-index: 1;
+      padding: 1.35rem;
+      text-align: center;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .photo-empty-icon {
+      font-size: 2.7rem;
+    }
+
+    .photo-empty-title {
+      font-family: "Syne", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .photo-empty-sub {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .photo-caption-bar {
+      margin-top: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    /* DESTACADO TIPO REVISTA */
+    .quote-ribbon {
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      margin-bottom: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .ribbon-cobalt { background: rgba(23, 70, 255, 0.09); color: var(--cobalt-deep); border-left: 4px solid var(--cobalt); }
+    .ribbon-orange { background: rgba(255, 84, 18, 0.1); color: #9A2900; border-left: 4px solid var(--orange); }
+    .ribbon-emerald { background: rgba(0, 184, 113, 0.11); color: var(--emerald-deep); border-left: 4px solid var(--emerald); }
+
+    .story-copy {
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: #242936;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-bottom-nav {
+      margin-top: auto;
+      padding-top: 0.9rem;
+      border-top: 1.5px solid rgba(13, 15, 20, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .swipe-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .next-card-btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: 12px;
+      border: none;
+      background: var(--ink);
+      color: var(--white);
+      font-family: "Syne", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .next-card-btn:hover {
+      background: var(--cobalt);
+      transform: translateY(-1px);
+    }
+
+    /* ================= SLIDE FINAL: RASCA Y GANA + CARTA ================= */
+    .finale-card {
+      background: var(--white);
+      padding: 1.55rem 1.3rem 2rem;
+    }
+
+    .finale-banner {
+      padding: 1.25rem 1.1rem;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1746FF 0%, #00B871 100%);
+      color: var(--white);
+      margin-bottom: 1.15rem;
+      text-align: center;
+    }
+
+    .finale-banner-tag {
+      display: inline-block;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .finale-banner h2 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.75rem, 6.5vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.04;
+    }
+
+    .letter-box {
+      padding: 1.1rem 1.05rem;
+      border-radius: 16px;
+      background: var(--offwhite);
+      font-size: 0.94rem;
+      line-height: 1.74;
+      color: var(--ink);
+      margin-bottom: 1.35rem;
+      border: 1.5px solid rgba(13, 15, 20, 0.07);
+    }
+
+    /* TARJETA RASCA Y GANA INTERACTIVA */
+    .scratch-section {
+      margin-bottom: 1rem;
+    }
+
+    .scratch-instructions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+    }
+
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0D0F14 0%, #1C2336 100%);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 16px 34px rgba(13, 15, 20, 0.18);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      z-index: 1;
+    }
+
+    .secret-badge {
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .secret-headline {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.25rem, 4.8vw, 1.65rem);
+      font-weight: 800;
+      color: var(--lime);
+      line-height: 1.15;
+      margin-bottom: 0.4rem;
+    }
+
+    .secret-sub {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 24rem;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+      transition: opacity 0.6s ease;
+    }
+
+    #scratchCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scratch-actions {
+      margin-top: 0.75rem;
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-chip-btn {
+      padding: 0.62rem 1.1rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .action-chip-btn.primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    .action-chip-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* BARRA INFERIOR FLOTANTE */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 0.55rem 0.9rem calc(0.7rem + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 760px;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+
+    .nav-circle {
+      pointer-events: auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(13, 15, 20, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .nav-circle:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--lime);
+    }
+
+    .dock-caption {
+      pointer-events: auto;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(13, 15, 20, 0.65);
+      backdrop-filter: blur(12px);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* MODALES */
+    dialog {
+      margin: auto;
+      width: min(92vw, 35rem);
+      max-height: 82dvh;
+      border: none;
+      border-radius: 22px;
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+      padding: 0;
+    }
+
+    dialog::backdrop {
+      background: rgba(13, 15, 20, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .toc-box {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      max-height: 82dvh;
+    }
+
+    .toc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .toc-top h2 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--offwhite);
+      color: var(--ink);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toc-scroll {
+      list-style: none;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .toc-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      transition: background 0.15s ease;
+    }
+
+    .toc-btn:hover {
+      background: var(--offwhite);
+    }
+
+    .toc-btn-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .toc-btn-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: var(--cobalt);
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    #lightboxModal {
+      width: min(95vw, 56rem);
+      max-height: 90dvh;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .lb-inner {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lb-inner img {
+      max-width: 100%;
+      max-height: 75dvh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .lb-cap {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--lime);
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .magazine-card {
+        padding: 2rem 2.3rem 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body data-theme="cobalt">
+
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="grid-pattern"></div>
+    <div class="shape-orb orb-1"></div>
+    <div class="shape-orb orb-2"></div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- HUD SUPERIOR -->
+  <header class="top-hud">
+    <div class="story-segments" id="storySegments"></div>
+    <div class="hud-controls">
+      <button class="hud-pill" id="openTocBtn" type="button">☰ Índice</button>
+      <div class="hud-brand">8 MESES <span>WRAPPED</span></div>
+      <div class="hud-counter" id="hudCounter">Portada</div>
+    </div>
+  </header>
+
+  <!-- SELECTOR DE FOTOS DEL DISPOSITIVO -->
+  <input type="file" id="devicePhotoPicker" accept="image/*" hidden>
+
+  <!-- PISTA HORIZONTAL DE SLIDES -->
+  <main class="wrapped-track" id="wrappedTrack">
+
+    <!-- SLIDE 0: PORTADA WRAPPED -->
+    <section class="wrapped-slide" data-theme="cobalt" data-toc="Portada · 8 Meses Wrapped">
+      <div class="magazine-card cover-wrapped">
+        <div class="mag-masthead-bar">
+          <span class="live-pill"><span class="live-dot"></span> EDICIÓN N° 08</span>
+          <span>NOV — 03 DIC</span>
+        </div>
+
+        <div class="cover-hero-graphic">
+          <div class="giant-08">08</div>
+          <span class="cover-kicker-tag">Nuestro Resumen Especial</span>
+          <h1 class="cover-headline">Ocho meses <em>wrapped</em> contigo</h1>
+          <p class="cover-subcopy">
+            33 días de noviembre a diciembre convertidos en una edición interactiva: cifras récord, nuestro Top 5 gastronómico, la ruta Puebla–CDMX–Pachuca y cada recuerdo hasta hoy, 3 de diciembre.
+          </p>
+          <div class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div>
+          <div class="cover-stickers-row">
+            <span class="sticker-badge">🎓 Maestría Aprobada</span>
+            <span class="sticker-badge">🏆 Récord: 16 Días</span>
+            <span class="sticker-badge">🥪 Tortas Gigantes</span>
+            <span class="sticker-badge">✈️ Próximo Vuelo</span>
+          </div>
+
+          <button class="start-wrapped-btn" id="startWrappedBtn" type="button">
+            <span>Descubrir nuestro Wrapped</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 1: INFOGRAFÍA 1 - NUESTRO MES EN CIFRAS -->
+    <section class="wrapped-slide" data-theme="orange" data-toc="Infografía · Nuestro Mes en Cifras" id="statsSlide">
+      <article class="magazine-card">
+        <div class="info-header">
+          <span class="chapter-pill pill-orange">📊 Datos Reales</span>
+          <span class="story-num-tag">INFOGRAFÍA 01</span>
+        </div>
+
+        <h2 class="info-title">Nuestro mes en cifras récord</h2>
+        <p class="info-lead">
+          Lo que empezó como "voy unos días a tu casita" rompió todos nuestros récords de tiempo juntos entre carreteras, tribunales y noches de cine.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-tile tile-cobalt">
+            <div class="stat-big" data-count="16">0</div>
+            <div class="stat-label">Días seguidos juntos</div>
+            <div class="stat-sub">Del 1 al 16 de nov · Nuevo récord</div>
+          </div>
+          <div class="stat-tile tile-orange">
+            <div class="stat-big" data-count="3">0</div>
+            <div class="stat-label">Ciudades en ruta</div>
+            <div class="stat-sub">Puebla ↔ CDMX ↔ Pachuca</div>
+          </div>
+          <div class="stat-tile tile-emerald">
+            <div class="stat-big" data-count="3">0</div>
+            <div class="stat-label">Noches de cine</div>
+            <div class="stat-sub">8 nov, 14 nov y 29 nov</div>
+          </div>
+          <div class="stat-tile tile-ink">
+            <div class="stat-big" data-count="8">0</div>
+            <div class="stat-label">Meses de novios</div>
+            <div class="stat-sub">Celebrando hoy 3 de diciembre</div>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-panel-title">
+            <span>Intensidad de días juntos</span>
+            <span>Nov – Dic</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Semana 1 (1–7 Nov · Maestría + 7 Meses)</span><span>100%</span></div>
+            <div class="bar-bg"><div class="bar-fill" data-width="100%" style="background:#1746FF;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Semana 2 (8–16 Nov · Récord 16 días)</span><span>100%</span></div>
+            <div class="bar-bg"><div class="bar-fill" data-width="100%" style="background:#00B871;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Semana 3 (Conteo regresivo Puebla–CDMX)</span><span>35%</span></div>
+            <div class="bar-bg"><div class="bar-fill" data-width="35%" style="background:#FF5412;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Cierre (27 Nov – 3 Dic · Reencuentro + 8 Meses)</span><span>90%</span></div>
+            <div class="bar-bg"><div class="bar-fill" data-width="90%" style="background:#0D0F14;"></div></div>
+          </div>
+        </div>
+
+        <div class="card-bottom-nav">
+          <span class="swipe-label">Desliza para ver el Top 5</span>
+          <button class="next-card-btn" type="button" onclick="goSlide(2)">Top Gastronómico →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SLIDE 2: INFOGRAFÍA 2 - TOP 5 GASTRONÓMICO -->
+    <section class="wrapped-slide" data-theme="emerald" data-toc="Infografía · Top 5 Gastronómico">
+      <article class="magazine-card">
+        <div class="info-header">
+          <span class="chapter-pill pill-emerald">🍽️ Wrapped Culinario</span>
+          <span class="story-num-tag">INFOGRAFÍA 02</span>
+        </div>
+
+        <h2 class="info-title">Nuestro Top 5 de antojos del mes</h2>
+        <p class="info-lead">
+          Desde cenas improvisadas después del trabajo hasta banquetes con la realidad alterada: los sabores que marcaron noviembre.
+        </p>
+
+        <div class="top5-list">
+          <div class="top5-item">
+            <div class="top5-rank">#1</div>
+            <div class="top5-icon">🥪</div>
+            <div class="top5-info">
+              <div class="top5-name">Tortas Gigantes (con la realidad mega alterada 🤣)</div>
+              <div class="top5-desc">27 Nov · El banquete épico tras correr de Puebla a CDMX</div>
+            </div>
+          </div>
+
+          <div class="top5-item">
+            <div class="top5-rank">#2</div>
+            <div class="top5-icon">🍜</div>
+            <div class="top5-info">
+              <div class="top5-name">Maruchans de Mesniversario (7 Meses)</div>
+              <div class="top5-desc">3 Nov · Flores a las 8 pm y cena sencilla pero inolvidable</div>
+            </div>
+          </div>
+
+          <div class="top5-item">
+            <div class="top5-rank">#3</div>
+            <div class="top5-icon">🥘</div>
+            <div class="top5-info">
+              <div class="top5-name">Enchiladas Suizas & Huevos a la Mexicana</div>
+              <div class="top5-desc">4 y 14 Nov · Cenas caseras en tu casita</div>
+            </div>
+          </div>
+
+          <div class="top5-item">
+            <div class="top5-rank">#4</div>
+            <div class="top5-icon">🍔</div>
+            <div class="top5-info">
+              <div class="top5-name">Hamburguesas en el Parque (ex-ruta de cemitas)</div>
+              <div class="top5-desc">11 Nov · Recordando cuando llegaba con cemitas desde Puebla</div>
+            </div>
+          </div>
+
+          <div class="top5-item">
+            <div class="top5-rank">#5</div>
+            <div class="top5-icon">🍕</div>
+            <div class="top5-info">
+              <div class="top5-name">Pipshas, Taquitos, Elotito, Ponche & Raspadito</div>
+              <div class="top5-desc">Combo oficial de noches de lavandería y domingos juntos</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-bottom-nav">
+          <span class="swipe-label">Siguiente: Mapa de nuestras rutas</span>
+          <button class="next-card-btn" type="button" onclick="goSlide(3)">Ver Mapa →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SLIDE 3: INFOGRAFÍA 3 - MAPA DE RUTA INTERACTIVO -->
+    <section class="wrapped-slide" data-theme="cobalt" data-toc="Infografía · Mapa Puebla–CDMX–Pachuca">
+      <article class="magazine-card">
+        <div class="info-header">
+          <span class="chapter-pill pill-cobalt">🗺️ Bitácora de Ruta</span>
+          <span class="story-num-tag">INFOGRAFÍA 03</span>
+        </div>
+
+        <h2 class="info-title">Sin importar los kilómetros</h2>
+        <p class="info-lead">
+          Toca cada punto del mapa para revivir cómo conectamos Puebla, CDMX, Ecatepec y Pachuca con tal de vernos aunque fuera un rato.
+        </p>
+
+        <div class="route-map-box">
+          <svg class="route-svg" viewBox="0 0 600 250" role="img" aria-label="Mapa de ruta Puebla, CDMX y Pachuca">
+            <defs>
+              <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FF5412" />
+                <stop offset="50%" stop-color="#C8FF2E" />
+                <stop offset="100%" stop-color="#00B871" />
+              </linearGradient>
+            </defs>
+
+            <!-- LÍNEAS DECORATIVAS DE COORDENADAS -->
+            <line x1="0" y1="60" x2="600" y2="60" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="130" x2="600" y2="130" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+            <line x1="0" y1="200" x2="600" y2="200" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+
+            <!-- TRAZO DE RUTA -->
+            <path d="M 95 190 Q 195 145 285 135 T 485 62" fill="none" stroke="url(#routeGrad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6"/>
+
+            <!-- PIN PUEBLA -->
+            <g class="pin-btn" onclick="selectPin('puebla')">
+              <circle cx="95" cy="190" r="18" fill="#FF5412" opacity="0.3"/>
+              <circle cx="95" cy="190" r="10" fill="#FF5412" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="95" y="224" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">PUEBLA</text>
+            </g>
+
+            <!-- PIN CDMX -->
+            <g class="pin-btn" onclick="selectPin('cdmx')">
+              <circle cx="285" cy="135" r="22" fill="#C8FF2E" opacity="0.32"/>
+              <circle cx="285" cy="135" r="12" fill="#C8FF2E" stroke="#0D0F14" stroke-width="3"/>
+              <text x="285" y="172" fill="#C8FF2E" font-size="14" font-weight="800" text-anchor="middle">CDMX · TU CASITA</text>
+            </g>
+
+            <!-- PIN PACHUCA -->
+            <g class="pin-btn" onclick="selectPin('pachuca')">
+              <circle cx="485" cy="62" r="18" fill="#00B871" opacity="0.3"/>
+              <circle cx="485" cy="62" r="10" fill="#00B871" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="485" y="40" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">PACHUCA</text>
+            </g>
+          </svg>
+
+          <div class="route-detail-card" id="routeDetailCard">
+            <strong>📍 CDMX · El centro de todo</strong>
+            Tribunal, Forum Buenavista, el Zócalo iluminado por Día de Muertos, el parque de hamburguesas, la lavandería y tu casita: nuestra base de operaciones durante 16 días récord.
+          </div>
+        </div>
+
+        <div class="card-bottom-nav">
+          <span class="swipe-label">Ahora sí: día por día</span>
+          <button class="next-card-btn" type="button" onclick="goSlide(4)">Iniciar Crónicas →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SLIDES 4 A 21: LAS 18 CRÓNICAS DIARIAS -->
+    <div id="dailyStoriesMount" style="display:contents;"></div>
+
+    <!-- SLIDE 22: FINAL INTERACTIVO RASCA Y GANA -->
+    <section class="wrapped-slide" data-theme="editorial" data-toc="Cierre · Felices 8 Meses (Rasca y Gana)">
+      <article class="magazine-card finale-card">
+        <div class="finale-banner">
+          <span class="finale-banner-tag">3 de Diciembre · Edición 08</span>
+          <h2>¡Felices 8 meses, mi Rosita! ❤️</h2>
+        </div>
+
+        <div class="letter-box">
+          Hoy es 3 de diciembre, seguramente estás en este momento conmigo o en tu casa leyendo esto. Hoy es un día muy especial para mí: ya son 8 meses de ese día que esperaba que pasara. El tiempo vuela, aunque realmente no he sentido el pasar de los meses y eso es porque siempre la paso increíble a tu lado. Siempre buscamos la forma de poder estar juntos, de platicar, de abrazarnos, incluso en las veces que llegamos a tener discusiones siempre lo solucionamos. Muchas gracias de nuevo por estos meses a tu lado, te amo muchísimo.
+        </div>
+
+        <div class="scratch-section">
+          <div class="scratch-instructions">
+            <span>🎟️ Rasca la tarjeta sorpresa</span>
+            <span id="scratchPercent">0% descubierto</span>
+          </div>
+
+          <div class="scratch-stage" id="scratchStage">
+            <div class="scratch-secret">
+              <span class="secret-badge">Próximo Reporte Especial</span>
+              <div class="secret-headline">Nuestra próxima aventura nos espera a miles de kilómetros de casa 👀❤️</div>
+              <p class="secret-sub">Prepara maletas: nuestro siguiente capítulo juntos será inolvidable. Te amo muchísimo.</p>
+            </div>
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+
+          <div class="scratch-actions">
+            <button class="action-chip-btn" id="revealAllBtn" type="button">Revelar tarjeta ✨</button>
+            <button class="action-chip-btn primary" id="celebrateBtn" type="button">Celebrar 8 meses 🎉</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- DOCK INFERIOR -->
+  <nav class="bottom-dock" aria-label="Controles de navegación">
+    <button class="nav-circle" id="prevSlideBtn" type="button" aria-label="Anterior">←</button>
+    <div class="dock-caption" id="dockCaption">Desliza para avanzar</div>
+    <button class="nav-circle" id="nextSlideBtn" type="button" aria-label="Siguiente">→</button>
+  </nav>
+
+  <!-- MODAL DE ÍNDICE -->
+  <dialog id="tocModal" aria-labelledby="tocModalTitle">
+    <div class="toc-box">
+      <div class="toc-top">
+        <h2 id="tocModalTitle">Índice de la Edición</h2>
+        <button class="close-x" id="closeTocModal" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <ul class="toc-scroll" id="tocList"></ul>
+    </div>
+  </dialog>
+
+  <!-- MODAL DE ZOOM DE FOTO -->
+  <dialog id="lightboxModal" aria-label="Foto ampliada">
+    <div class="lb-inner">
+      <button class="close-x" id="closeLightboxModal" type="button" style="align-self:flex-end;" aria-label="Cerrar">×</button>
+      <img id="lbImage" src="" alt="">
+      <p class="lb-cap" id="lbCaption"></p>
+    </div>
+  </dialog>
+
+  <script>
+    const dailyStories = [
+      {
+        theme: "cobalt",
+        pillClass: "pill-cobalt",
+        emblemClass: "emblem-cobalt",
+        ribbonClass: "ribbon-cobalt",
+        chapter: "Capítulo 01 · Arranque",
+        date: "1 y 2 de Noviembre",
+        title: "Tamales, dulces y el inicio de dos semanas",
+        quote: "Llegué con la idea de estar unos días, sin imaginar que pasaríamos casi dos semanas completas.",
+        caption: "Previo al Día de Muertos con tu familia",
+        icon: "🫔",
+        img: "foto-1nov.jpg",
+        body: "Justo al iniciar noviembre llegué a tu casita con la idea de que estaríamos unos días, pero lo que no me imaginaría es que pasaríamos dos semanas casi completas. Empezamos ese domingo que era un día previo al Día de Muertos; estaban todos en el negocio de tu mamá dando dulces a los niños y pobrecita tú con el pendiente de entregar tu pleno. Aun con la presión y todo, disfrutamos unos tamales con tu familia y pasamos la tarde ese día juntitos; al día siguiente estuvimos solo un rato en la tarde porque tenías tu pleno pendiente."
+      },
+      {
+        theme: "orange",
+        pillClass: "pill-orange",
+        emblemClass: "emblem-orange",
+        ribbonClass: "ribbon-orange",
+        chapter: "Capítulo 02 · Mesniversario",
+        date: "3 de Noviembre",
+        title: "Siete meses con flores y unas ricas maruchans",
+        quote: "Quizá no fue el día más wow del mundo, pero estuve muy contento de compartir más momentos a tu lado.",
+        caption: "Festejando 7 meses después del tribunal",
+        icon: "🍜",
+        img: "foto-3nov.jpg",
+        body: "Era día de regresar del trabajo: usted en el tribunal y yo con pendientes en Ecatepec y luego Pachuca. Un día muy importante para los dos, cumplíamos siete meses de novios. Ese día me apuré y pudimos vernos después de tu trabajo; cerca de las 8 pm saliste y te entregué unas flores. Ese día comimos algo rico para festejar nuestro mesniversario: unas ricas maruchans jajajaja. Pese a todo pasamos una agradable tarde juntos y regresamos a tu casa ❤️."
+      },
+      {
+        theme: "emerald",
+        pillClass: "pill-emerald",
+        emblemClass: "emblem-emerald",
+        ribbonClass: "ribbon-emerald",
+        chapter: "Capítulo 03 · Exprés",
+        date: "4 de Noviembre",
+        title: "Viaje exprés y huevos a la mexicana",
+        quote: "Saliste tarde, pero con mucho cariño esperé a tu salida.",
+        caption: "Cena casera en tu casita",
+        icon: "🍳",
+        img: "foto-4nov.jpg",
+        body: "Tuve un viaje exprés a Puebla para poder más tarde estar contigo un rato más después de tu trabajo. Aquel día saliste tarde, pero con mucho cariño esperé a tu salida; fue un día breve juntos porque fuimos directo a tu casita, comimos unos huevos a la mexicana y así concluyó nuestro día."
+      },
+      {
+        theme: "cobalt",
+        pillClass: "pill-cobalt",
+        emblemClass: "emblem-cobalt",
+        ribbonClass: "ribbon-cobalt",
+        chapter: "Capítulo 04 · La Víspera",
+        date: "5 de Noviembre",
+        title: "Espera en Forum Buenavista y Casa Toño",
+        quote: "Teníamos que estar listos porque el día siguiente iba a ser muy importante para ti.",
+        caption: "La víspera de tu gran logro",
+        icon: "🌆",
+        img: "foto-5nov.jpg",
+        body: "También tuve que viajar a Puebla para luego fugarme y regresar a CDMX. Ese día me esperaste en Forum Buenavista a que regresara a la ciudad (perdona que me hayas esperado tanto jaja). Cuando llegué comimos en Casa Toño porque teníamos que estar listos para el día tan importante que venía."
+      },
+      {
+        theme: "orange",
+        pillClass: "pill-orange",
+        emblemClass: "emblem-orange",
+        ribbonClass: "ribbon-orange",
+        chapter: "Capítulo 05 · Edición Especial",
+        date: "6 de Noviembre",
+        title: "¡Tu título de maestría y luces en el Zócalo!",
+        quote: "Todas esas clases desde las 7 am, exposiciones, exámenes y esfuerzo dieron frutos.",
+        caption: "Ceremonia de maestría y Zócalo iluminado",
+        icon: "🎓",
+        img: "foto-6nov.jpg",
+        body: "Nos vimos temprano porque teníamos que ir con tus papás para un momento muy importante para usted: ese día recibías tu título de maestría. Estuve muy feliz por ti y te agradezco que me hayas invitado con tus papás en este día tan importante. Después de la ceremonia fuimos a desayunar, pasamos por unas flores que te tenía preparadas (perdona por no dártelas en la ceremonia, pasó lo que nunca me pasa: quedarme dormido), para concluir el día en el Zócalo con tu mamá y tu hermana viendo las luces alegóricas por el Día de Muertos. ¡No me canso de expresarte mi mayor felicitación por haber obtenido tu maestría! 🥳"
+      },
+      {
+        theme: "emerald",
+        pillClass: "pill-emerald",
+        emblemClass: "emblem-emerald",
+        ribbonClass: "ribbon-emerald",
+        chapter: "Capítulo 06 · Fiesta",
+        date: "7 de Noviembre",
+        title: "Halloween: de vestido de princesa a piratas",
+        quote: "Te veías muy linda con tu vestido de princesa, y al final fuimos de piratas.",
+        caption: "Noche de disfraces y baile",
+        icon: "🎃",
+        img: "foto-7nov.jpg",
+        body: "Al día siguiente fuimos a una fiesta de Halloween 🎃. De verdad ese día te veías muy linda con tu vestido de princesa, pero al final fuimos de piratas. Bailamos con mi pie izquierdo pero la pasamos bien, concluimos algo noche y nos regresamos."
+      },
+      {
+        theme: "cobalt",
+        pillClass: "pill-cobalt",
+        emblemClass: "emblem-cobalt",
+        ribbonClass: "ribbon-cobalt",
+        chapter: "Capítulo 07 · Domingo",
+        date: "8 de Noviembre",
+        title: "Feria afuera de tu casa y función de cine",
+        quote: "Un cierre rápido de domingo entre juegos de feria y película.",
+        caption: "Tarde-noche de domingo",
+        icon: "🎡",
+        img: "foto-8nov.jpg",
+        body: "Era tu día de pleno, nos vimos en la tarde-noche, fuimos rápido a la feria que estaba afuera de tu casa y concluimos el día en el cine."
+      },
+      {
+        theme: "orange",
+        pillClass: "pill-orange",
+        emblemClass: "emblem-orange",
+        ribbonClass: "ribbon-orange",
+        chapter: "Capítulo 08 · Apoyo",
+        date: "9 de Noviembre",
+        title: "Gracias por estar conmigo en un día difícil",
+        quote: "Tuve una noticia triste ese día y estuviste conmigo; gracias por estar ahí.",
+        caption: "Compañía incondicional",
+        icon: "🤍",
+        img: "foto-9nov.jpg",
+        body: "Seguí en la ciudad porque tuve cosas pendientes en CDMX (fue error mío no revisar mi agenda, pero esa semana tenía muchas cosas en Pachuca así que era conveniente quedarme más días jaja). Nos vimos hasta la tarde después de tu trabajo; tuve una noticia triste ese día y estuviste conmigo, comimos algo y después pasamos a tu casa. Gracias por estar conmigo en ese día."
+      },
+      {
+        theme: "emerald",
+        pillClass: "pill-emerald",
+        emblemClass: "emblem-emerald",
+        ribbonClass: "ribbon-emerald",
+        chapter: "Capítulo 09 · En Ruta",
+        date: "10 de Noviembre",
+        title: "Martes de cafecito y taquitos de noche",
+        quote: "Era martes, cuando sales tarde de tu chamba, pero ahí estuve esperándote.",
+        caption: "Cena nocturna tras regresar de Pachuca",
+        icon: "🌮",
+        img: "foto-10nov.jpg",
+        body: "Viajé otra vez a Pachuca, atendí unas cosas y regresé en la tarde. Aquel día era martes, donde sales tarde de tu chamba, pero ahí estuve esperándote; nos vimos ya noche, tomamos un cafecito, comimos unos taquitos y nos regresamos pa tu casita."
+      },
+      {
+        theme: "cobalt",
+        pillClass: "pill-cobalt",
+        emblemClass: "emblem-cobalt",
+        ribbonClass: "ribbon-cobalt",
+        chapter: "Capítulo 10 · Nostalgia",
+        date: "11 y 12 de Noviembre",
+        title: "Hamburguesas en el parque y cuenta de dos días",
+        quote: "Ese parque donde antes llegaba con unas cemitas desde Puebla para comerlas contigo.",
+        caption: "Tarde en el parque antes de dormir en Pachuca",
+        icon: "🍔",
+        img: "foto-11nov.jpg",
+        body: "Otra vez pa Pachuca jaja, nos vimos después en la tarde como eso de las 5. Comimos unas hamburguesas en el parque —que en aquel tiempo iba con unas cemitas desde Puebla para comerlas contigo jaja—, pasamos la tarde y otra vez para tu casita. Al día siguiente también iría a Pachuca pero esta vez me hospedaría una noche allá, así que nos íbamos a ver hasta dentro de dos días (pipipi)."
+      },
+      {
+        theme: "orange",
+        pillClass: "pill-orange",
+        emblemClass: "emblem-orange",
+        ribbonClass: "ribbon-orange",
+        chapter: "Capítulo 11 · Cita Cotidiana",
+        date: "13 de Noviembre",
+        title: "Viernes de elotito, lavandería y ponchecito",
+        quote: "Nuestra cita nocturna en la lavandería con nuestro ponchecito para cerrar el viernes.",
+        caption: "Lavando ropa juntos por la noche",
+        icon: "🧺",
+        img: "foto-13nov.jpg",
+        body: "Nos reencontramos y ¡lo bueno es que era viernes! Nos vimos en la tarde después de tu trabajo, comimos algo, llegamos a tu casa, comimos un elotito y tuvimos nuestra cita nocturna en la lavandería: ya tenía mucha ropa sucia por estar ya casi dos semanas y me quedé sin ropa. Me acompañaste, aprovechamos para lavar tu ropa y con nuestro ponchecito así terminamos nuestro viernes."
+      },
+      {
+        theme: "emerald",
+        pillClass: "pill-emerald",
+        emblemClass: "emblem-emerald",
+        ribbonClass: "ribbon-emerald",
+        chapter: "Capítulo 12 · Casi 2 Semanas",
+        date: "14 de Noviembre",
+        title: "Enchiladas suizas y sábado de cine",
+        quote: "Ya sumábamos dos semanas casi completas compartiendo los días.",
+        caption: "Comida en casa y película",
+        icon: "🎬",
+        img: "foto-14nov.jpg",
+        body: "Ya serían 2 semanas casi completas juntos ❤️❤️. Nos vimos en la tarde, comimos en tu casa unas enchiladas suizas, pasamos el día juntos y terminamos nuestro sábado en el cine."
+      },
+      {
+        theme: "cobalt",
+        pillClass: "pill-cobalt",
+        emblemClass: "emblem-cobalt",
+        ribbonClass: "ribbon-cobalt",
+        chapter: "Capítulo 13 · Domingo",
+        date: "15 de Noviembre",
+        title: "La rifa de la pollería de al lado",
+        quote: "Aunque no ganamos nada en la rifa, yo gané por tenerte a mi lado.",
+        caption: "Domingo de novios",
+        icon: "🎟️",
+        img: "foto-15nov.jpg",
+        body: "Era domingo de novios, pero nos vimos hasta la tarde jaja porque tenías que avanzar con tu pleno. Ese día que llegué estuvimos un rato juntos, fuimos a la rifa de la pollería de al lado y, aunque no ganamos nada, yo gané por tenerte a mi lado 👀 jaja ❤️."
+      },
+      {
+        theme: "orange",
+        pillClass: "pill-orange",
+        emblemClass: "emblem-orange",
+        ribbonClass: "ribbon-orange",
+        chapter: "Capítulo 14 · Nuevo Récord",
+        date: "16 de Noviembre",
+        title: "¡Día 16 juntos (récord!) y regreso a Puebla",
+        quote: "Aún sin importar las horas, para mí siempre lo valdrá poder compartir a tu lado más momentos juntos.",
+        caption: "Abriendo el negocio por la mañana antes de despedirnos",
+        icon: "🏆",
+        img: "foto-16nov.jpg",
+        body: "El día 16 juntos (no maaa un récord) nos vimos desde temprano porque estuve contigo para abrir el negocio de tus papás. Pasamos la mañana juntos, pero a la vez estaba triste porque después de muchos días se acercaba la despedida y me tenía que regresar a Puebla. Siempre me duele cuando me despido de ti, pero esta vez sentí más tristeza porque después de muchos días ya estaba acostumbrado a esperarte en tu trabajo; después de ese día tardaríamos unos días en poder reencontrarnos, contando siempre los días para volver a reunirnos."
+      },
+      {
+        theme: "emerald",
+        pillClass: "pill-emerald",
+        emblemClass: "emblem-emerald",
+        ribbonClass: "ribbon-emerald",
+        chapter: "Capítulo 15 · El Reencuentro",
+        date: "27 de Noviembre",
+        title: "Tortas gigantes con la realidad mega alterada",
+        quote: "Acabé unas cosas del trabajo en Puebla y me salí corriendo a la CDMX.",
+        caption: "Viernes de reencuentro épico",
+        icon: "🥪",
+        img: "foto-27nov.jpg",
+        body: "Fue hasta el 27 de noviembre, después de contar día por día, que pude reencontrarme con usted. Fue un viernes: acabé unas cosas del trabajo en Puebla y me salí corriendo a la CDMX y ¡por finnn pudimos reencontrarnos! No sabes la felicidad que fue la mía de volver a verte. Ese día nos encontramos y fuimos por unas tortas gigantes; los dos pedimos una con la realidad mega alterada 🤣, pasamos la tarde juntos y fuimos pa tu casita."
+      },
+      {
+        theme: "cobalt",
+        pillClass: "pill-cobalt",
+        emblemClass: "emblem-cobalt",
+        ribbonClass: "ribbon-cobalt",
+        chapter: "Capítulo 16 · Flores",
+        date: "28 de Noviembre",
+        title: "Día muy frío con flores para mi bella Rosita",
+        quote: "Un sábado helado calentado con flores para usted, mi bella Rosita.",
+        caption: "Detalle de sábado",
+        icon: "🌸",
+        img: "foto-28nov.jpg",
+        body: "Un día muy muy frío nos vimos, pero sin antes haberte entregado unas flores para usted, mi bella Rosita 🩷. Pasamos la tarde juntos y terminamos nuestro sábado."
+      },
+      {
+        theme: "orange",
+        pillClass: "pill-orange",
+        emblemClass: "emblem-orange",
+        ribbonClass: "ribbon-orange",
+        chapter: "Capítulo 17 · Cierre de Nov",
+        date: "29 de Noviembre",
+        title: "Pipshas, raspadito y cine de domingo",
+        quote: "Pensé que no nos veríamos hasta otro fin, pero ohhh sorpresa…",
+        caption: "Domingo de antojos y película",
+        icon: "🍕",
+        img: "foto-29nov.jpg",
+        body: "El domingo tenías tu pleno, así que nos vimos un poco tarde (tampoco tanto jaja). Ese día fuimos por unas pipshas y luego por un raspadito, después fuimos al cine y así concluyó nuestro fin de semana, triste porque pensé que no nos veríamos hasta otro fin pero ohhh sorpresa…"
+      },
+      {
+        theme: "emerald",
+        pillClass: "pill-emerald",
+        emblemClass: "emblem-emerald",
+        ribbonClass: "ribbon-emerald",
+        chapter: "Capítulo 18 · Rumbo a los 8",
+        date: "2 y 3 de Diciembre",
+        title: "La despedida de un día y la noche de 8 meses",
+        quote: "Solo duró un día la despedida porque ya regresé jaja.",
+        caption: "Comida rica y bebida nice para celebrar",
+        icon: "🥂",
+        img: "foto-3dic.jpg",
+        body: "¡El 2 de diciembre nos vimos otra vez jajaja! Solo duró un día la despedida porque ya regresé jaja. El día 3 nos vimos después de tu trabajo, comimos comida bien y luego una bebida nice y ya luego pa mimir… a nuestras casas jaja. ¡Te amo muchísimo!"
+      }
+    ];
+
+    const track = document.getElementById("wrappedTrack");
+    const dailyMount = document.getElementById("dailyStoriesMount");
+    const segmentsContainer = document.getElementById("storySegments");
+    const hudCounter = document.getElementById("hudCounter");
+    const dockCaption = document.getElementById("dockCaption");
+    const tocModal = document.getElementById("tocModal");
+    const tocList = document.getElementById("tocList");
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lbImage = document.getElementById("lbImage");
+    const lbCaption = document.getElementById("lbCaption");
+    const devicePhotoPicker = document.getElementById("devicePhotoPicker");
+
+    let activePhotoIdx = null;
+
+    window.pickPhotoForStory = function(idx) {
+      activePhotoIdx = idx;
+      devicePhotoPicker.value = "";
+      devicePhotoPicker.click();
+    };
+
+    devicePhotoPicker.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || activePhotoIdx === null) return;
+      const url = URL.createObjectURL(file);
+      const canvasEl = document.getElementById(`photoCanvas-${activePhotoIdx}`);
+      const item = dailyStories[activePhotoIdx];
+      if (!canvasEl || !item) return;
+
+      canvasEl.style.setProperty("--ambient-photo", `url('${url}')`);
+      const safeCap = `${item.date} · ${item.caption}`.replace(/'/g, "\'");
+      canvasEl.innerHTML = `
+        <img src="${url}" alt="${item.title}" onclick="openLightbox('${url}', '${safeCap}')">
+        <div class="photo-toolbar">
+          <button class="photo-tool-btn" type="button" onclick="openLightbox('${url}', '${safeCap}')">Ampliar</button>
+          <button class="photo-tool-btn" type="button" onclick="pickPhotoForStory(${activePhotoIdx})">Cambiar</button>
+        </div>
+      `;
+    });
+
+    window.handleImgFallback = function(imgEl, idx) {
+      const item = dailyStories[idx];
+      const canvasEl = document.getElementById(`photoCanvas-${idx}`);
+      if (!canvasEl || !item) return;
+      canvasEl.style.removeProperty("--ambient-photo");
+      canvasEl.innerHTML = `
+        <div class="photo-empty-state">
+          <span class="photo-empty-icon">${item.icon}</span>
+          <span class="photo-empty-title">${item.title}</span>
+          <span class="photo-empty-sub">Archivo "${item.img}" o súbela aquí</span>
+        </div>
+        <div class="photo-toolbar">
+          <button class="photo-tool-btn" type="button" onclick="pickPhotoForStory(${idx})">Subir foto 📷</button>
+        </div>
+      `;
+    };
+
+    window.openLightbox = function(src, caption) {
+      lbImage.src = src;
+      lbImage.alt = caption;
+      lbCaption.textContent = caption;
+      lightboxModal.showModal();
+    };
+
+    /* INYECTAR LAS 18 CRÓNICAS */
+    dailyMount.innerHTML = dailyStories.map((item, idx) => {
+      const targetNextSlide = idx + 5;
+      const isLast = idx === dailyStories.length - 1;
+      const btnText = isLast ? "Ir a Sorpresa Final 🎟️" : "Siguiente día →";
+      const safeCap = `${item.date} · ${item.caption}`.replace(/'/g, "\'");
+
+      return `
+        <section class="wrapped-slide" data-theme="${item.theme}" data-toc="${item.date} · ${item.title}">
+          <article class="magazine-card">
+            <div class="story-top-meta">
+              <span class="chapter-pill ${item.pillClass}">${item.date}</span>
+              <span class="story-num-tag">${item.chapter}</span>
+            </div>
+
+            <div class="story-headline-wrap">
+              <h2 class="story-main-title">${item.title}</h2>
+              <div class="sticker-emblem ${item.emblemClass}">${item.icon}</div>
+            </div>
+
+            <figure class="photo-showcase">
+              <div class="photo-canvas" id="photoCanvas-${idx}" style="--ambient-photo: url('${item.img}')">
+                <img
+                  src="${item.img}"
+                  alt="${item.title}"
+                  onclick="openLightbox('${item.img}', '${safeCap}')"
+                  onerror="handleImgFallback(this, ${idx})"
+                >
+                <div class="photo-toolbar">
+                  <button class="photo-tool-btn" type="button" onclick="openLightbox('${item.img}', '${safeCap}')">Ampliar</button>
+                  <button class="photo-tool-btn" type="button" onclick="pickPhotoForStory(${idx})">Subir foto</button>
+                </div>
+              </div>
+              <figcaption class="photo-caption-bar">
+                <span>${item.caption}</span>
+                <span>EDICIÓN 08</span>
+              </figcaption>
+            </figure>
+
+            <div class="quote-ribbon ${item.ribbonClass}">“${item.quote}”</div>
+
+            <p class="story-copy">${item.body}</p>
+
+            <div class="card-bottom-nav">
+              <span class="swipe-label">Recuerdo ${String(idx + 1).padStart(2, "0")} de 18</span>
+              <button class="next-card-btn" type="button" onclick="goSlide(${targetNextSlide})">${btnText}</button>
+            </div>
+          </article>
+        </section>
+      `;
+    }).join("");
+
+    const slides = Array.from(track.querySelectorAll(".wrapped-slide"));
+    const totalSlides = slides.length;
+
+    /* SEGMENTOS SUPERIORES + ÍNDICE */
+    segmentsContainer.style.gridTemplateColumns = `repeat(${totalSlides}, 1fr)`;
+    segmentsContainer.innerHTML = slides.map((_, i) =>
+      `<button class="seg-bar ${i === 0 ? "active" : ""}" type="button" data-idx="${i}" aria-label="Ir a pantalla ${i + 1}"></button>`
+    ).join("");
+
+    tocList.innerHTML = slides.map((s, i) => {
+      const label = s.dataset.toc || `Pantalla ${i + 1}`;
+      const parts = label.split(" · ");
+      const title = parts.length > 1 ? parts.slice(1).join(" · ") : label;
+      const badge = parts[0];
+      return `
+        <li>
+          <button class="toc-btn" type="button" data-idx="${i}">
+            <span class="toc-btn-title">${title}</span>
+            <span class="toc-btn-tag">${badge}</span>
+          </button>
+        </li>
+      `;
+    }).join("");
+
+    const segBars = Array.from(segmentsContainer.querySelectorAll(".seg-bar"));
+    let currentSlide = 0;
+    let statsAnimated = false;
+
+    function animateStatsSlide() {
+      if (statsAnimated) return;
+      statsAnimated = true;
+      document.querySelectorAll("#statsSlide .stat-big").forEach((el) => {
+        const target = Number(el.dataset.count || 0);
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 20));
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = cur;
+          }
+        }, 45);
+      });
+      document.querySelectorAll("#statsSlide .bar-fill").forEach((bar) => {
+        bar.style.width = bar.dataset.width || "0%";
+      });
+    }
+
+    function syncSlideUI(idx) {
+      currentSlide = Math.max(0, Math.min(totalSlides - 1, idx));
+      const slideEl = slides[currentSlide];
+      const theme = slideEl.dataset.theme || "cobalt";
+      document.body.dataset.theme = theme;
+
+      segBars.forEach((bar, i) => {
+        bar.classList.toggle("active", i === currentSlide);
+        bar.classList.toggle("passed", i < currentSlide);
+      });
+
+      if (currentSlide === 0) {
+        hudCounter.textContent = "Portada";
+        dockCaption.textContent = "Desliza o toca →";
+      } else if (currentSlide === totalSlides - 1) {
+        hudCounter.textContent = "8 Meses";
+        dockCaption.textContent = "Rasca tu tarjeta sorpresa";
+      } else {
+        hudCounter.textContent = `${String(currentSlide).padStart(2, "0")} / ${String(totalSlides - 1).padStart(2, "0")}`;
+        const rawToc = slideEl.dataset.toc || "";
+        dockCaption.textContent = rawToc.split(" · ")[0];
+      }
+
+      if (currentSlide === 1) {
+        animateStatsSlide();
+      }
+    }
+
+    window.goSlide = function(idx) {
+      const safe = Math.max(0, Math.min(totalSlides - 1, idx));
+      track.scrollTo({
+        left: safe * track.clientWidth,
+        behavior: "smooth"
+      });
+      if (slides[safe]) {
+        slides[safe].scrollTo({ top: 0, behavior: "auto" });
+      }
+      syncSlideUI(safe);
+    };
+
+    let scrollDebounce;
+    track.addEventListener("scroll", () => {
+      window.clearTimeout(scrollDebounce);
+      scrollDebounce = window.setTimeout(() => {
+        const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        syncSlideUI(idx);
+      }, 45);
+    }, { passive: true });
+
+    document.getElementById("startWrappedBtn").addEventListener("click", () => goSlide(1));
+    document.getElementById("prevSlideBtn").addEventListener("click", () => goSlide(currentSlide - 1));
+    document.getElementById("nextSlideBtn").addEventListener("click", () => goSlide(currentSlide + 1));
+
+    segBars.forEach((b) => b.addEventListener("click", () => goSlide(Number(b.dataset.idx))));
+
+    document.getElementById("openTocBtn").addEventListener("click", () => tocModal.showModal());
+    document.getElementById("closeTocModal").addEventListener("click", () => tocModal.close());
+    tocModal.addEventListener("click", (e) => { if (e.target === tocModal) tocModal.close(); });
+    tocList.querySelectorAll(".toc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.dataset.idx);
+        tocModal.close();
+        goSlide(i);
+      });
+    });
+
+    document.getElementById("closeLightboxModal").addEventListener("click", () => lightboxModal.close());
+    lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal) lightboxModal.close(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (tocModal.open || lightboxModal.open) return;
+      if (e.key === "ArrowRight") goSlide(currentSlide + 1);
+      if (e.key === "ArrowLeft") goSlide(currentSlide - 1);
+    });
+
+    window.addEventListener("resize", () => {
+      track.scrollLeft = currentSlide * track.clientWidth;
+      initScratchCard(false);
+    });
+
+    /* MAPA INTERACTIVO */
+    const pinData = {
+      puebla: {
+        title: "📍 PUEBLA · Punto de partida y regreso",
+        text: "Salidas exprés, trabajo terminado a toda velocidad para correr a CDMX, el recuerdo de las cemitas y el conteo día por día hasta el 27 de noviembre."
+      },
+      cdmx: {
+        title: "📍 CDMX · El centro de todo",
+        text: "Tribunal, Forum Buenavista, el Zócalo iluminado por Día de Muertos, el parque de hamburguesas, la lavandería y tu casita: nuestra base durante 16 días récord."
+      },
+      pachuca: {
+        title: "📍 PACHUCA · Idas y vueltas sin falta",
+        text: "Pendientes entre semana, regresos de noche para alcanzar un cafecito con taquitos y una noche de hospedaje que nos dejó contando las horas para vernos."
+      }
+    };
+
+    window.selectPin = function(key) {
+      const info = pinData[key];
+      const box = document.getElementById("routeDetailCard");
+      if (!info || !box) return;
+      box.innerHTML = `<strong>${info.title}</strong>${info.text}`;
+    };
+
+    /* ================= TARJETA RASCA Y GANA DIGITAL ================= */
+    const scratchCanvas = document.getElementById("scratchCanvas");
+    const scratchStage = document.getElementById("scratchStage");
+    const scratchPercent = document.getElementById("scratchPercent");
+    const sCtx = scratchCanvas.getContext("2d");
+    let isScratching = false;
+    let isCleared = false;
+
+    function initScratchCard(resetState = true) {
+      const rect = scratchStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      scratchCanvas.width = rect.width;
+      scratchCanvas.height = rect.height;
+
+      if (resetState) {
+        isCleared = false;
+        scratchCanvas.classList.remove("cleared");
+        scratchPercent.textContent = "0% descubierto";
+      }
+      if (isCleared) return;
+
+      const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+      grad.addColorStop(0, "#FF5412");
+      grad.addColorStop(0.5, "#1746FF");
+      grad.addColorStop(1, "#00B871");
+      sCtx.globalCompositeOperation = "source-over";
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+      // Patrón gráfico sobre la lámina rasca y gana
+      sCtx.fillStyle = "rgba(255,255,255,0.14)";
+      for (let x = 16; x < scratchCanvas.width; x += 28) {
+        for (let y = 16; y < scratchCanvas.height; y += 28) {
+          sCtx.beginPath();
+          sCtx.arc(x, y, 3, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+      }
+
+      sCtx.fillStyle = "#C8FF2E";
+      sCtx.font = "800 18px 'Syne', sans-serif";
+      sCtx.textAlign = "center";
+      sCtx.fillText("RASCA AQUÍ CON TU DEDO ✨", scratchCanvas.width / 2, scratchCanvas.height / 2 - 4);
+
+      sCtx.fillStyle = "#FFFFFF";
+      sCtx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
+      sCtx.fillText("Descubre el mensaje final de nuestros 8 meses", scratchCanvas.width / 2, scratchCanvas.height / 2 + 20);
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (isCleared) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      sCtx.globalCompositeOperation = "destination-out";
+      sCtx.beginPath();
+      sCtx.arc(x, y, 26, 0, Math.PI * 2);
+      sCtx.fill();
+      checkScratchProgress();
+    }
+
+    let checkThrottle = 0;
+    function checkScratchProgress() {
+      const now = Date.now();
+      if (now - checkThrottle < 160) return;
+      checkThrottle = now;
+
+      const imgData = sCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let transparent = 0;
+      const totalPixels = imgData.length / 16;
+      for (let i = 3; i < imgData.length; i += 16) {
+        if (imgData[i] < 128) transparent++;
+      }
+      const pct = Math.min(100, Math.round((transparent / totalPixels) * 100));
+      scratchPercent.textContent = `${pct}% descubierto`;
+
+      if (pct >= 48 && !isCleared) {
+        completeScratch();
+      }
+    }
+
+    function completeScratch() {
+      isCleared = true;
+      scratchCanvas.classList.add("cleared");
+      scratchPercent.textContent = "100% ¡Descubierto!";
+      fireConfetti();
+    }
+
+    scratchCanvas.addEventListener("pointerdown", (e) => {
+      isScratching = true;
+      scratchAt(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!isScratching) return;
+      scratchAt(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("pointerup", () => {
+      isScratching = false;
+    });
+
+    document.getElementById("revealAllBtn").addEventListener("click", completeScratch);
+    document.getElementById("celebrateBtn").addEventListener("click", () => {
+      completeScratch();
+      fireConfetti();
+    });
+
+    /* CONFETI VIBRANTE */
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let pieces = [];
+    let animFrame = null;
+
+    function sizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", sizeConfetti);
+    sizeConfetti();
+
+    function fireConfetti() {
+      const colors = ["#FF5412", "#1746FF", "#00B871", "#C8FF2E", "#FFFFFF"];
+      for (let i = 0; i < 95; i++) {
+        pieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          vx: -2 + Math.random() * 4,
+          vy: 2.3 + Math.random() * 3.4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: -0.09 + Math.random() * 0.18,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      if (!animFrame) drawConfetti();
+    }
+
+    function drawConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      pieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cCtx.restore();
+      });
+      pieces = pieces.filter((p) => p.y < confettiCanvas.height + 30);
+      if (pieces.length > 0) {
+        animFrame = requestAnimationFrame(drawConfetti);
+      } else {
+        animFrame = null;
+      }
+    }
+
+    setTimeout(() => initScratchCard(true), 150);
+    syncSlideUI(0);
+  </script>
+</body>
+</html>
